@@ -18,8 +18,8 @@
       <Polish>Pozycja Własna</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_ownGrid_tooltip">
-      <English>Own grid - at least 6 numbes e.g. xxx-yyy</English>
-      <Polish>Koordynaty pozycji własnej - przynajmniej 6 cyfrowe. Np. xxx-yyy.</Polish>
+      <English>Own grid - at least 6 digits, e.g. xxx-yyy</English>
+      <Polish>Koordynaty pozycji własnej - przynajmniej 6-cyfrowe, np. xxx-yyy.</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_ownGridX_tooltip">
       <English>Own X coordinates</English>
@@ -34,8 +34,8 @@
       <Polish>Pozycja Celu</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_targetGrid_tooltip">
-      <English>Target grid - at least 6 numbes e.g. xxx-yyy</English>
-      <Polish>Koordynaty pozycji celu - przynajmniej 6 cyfrowe. Np. xxx-yyy.</Polish>
+      <English>Target grid - at least 6 digits, e.g. xxx-yyy</English>
+      <Polish>Koordynaty pozycji celu - przynajmniej 6-cyfrowe, np. xxx-yyy.</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_targetGridX_tooltip">
       <English>Target X coordinates</English>
@@ -66,19 +66,19 @@
       <Polish>Wylicz</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_buttonApply_tooltip">
-      <English>Calculates distance, direction to target and gun elevation.</English>
+      <English>Calculates distance and direction to target, and gun elevation.</English>
       <Polish>Oblicza dystans oraz kierunek do celu, a także elewację.</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_closeButtonTooltip">
       <English>Closes computer and saves input data</English>
       <Polish>Zamyka komputer i zapisuje wpisane dane</Polish>
     </Key>
-     <Key ID="STR_krzycac_computer_artilleryComputer_buttonConnect_tooltip">
-      <English>Allows to import own position data from GPS/ACE MicroDagr</English>
-      <Polish>Pozwala pobrać własną pozycję z GPS/ACE MicroDagr</Polish>
+    <Key ID="STR_krzycac_computer_artilleryComputer_buttonConnect_tooltip">
+      <English>Imports own position from GPS, ACE MicroDAGR or cTab device</English>
+      <Polish>Pozwala pobrać własną pozycję z GPS, ACE MicroDAGR lub urządzenia cTab</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_artilleryComputer_descriptionShort">
-      <English>Allows to use artillery computer</English>
+      <English>Allows use of the artillery computer</English>
       <Polish>Pozwala na użycie komputera artyleryjskiego</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_wrongOwnGrid">
@@ -98,7 +98,7 @@
       <Polish>Wyliczona odległość nie mieści się w zasięgu wybranego działa</Polish>
     </Key>
     <Key ID="STR_krzycac_computer_noGPS">
-      <English>No device with acces to GPS in equipment</English>
+      <English>No device with access to GPS in equipment</English>
       <Polish>Brak urządzenia z dostępem do GPS w ekwipunku</Polish>
     </Key>
   </Package>
