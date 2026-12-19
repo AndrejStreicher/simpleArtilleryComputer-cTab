@@ -113,7 +113,7 @@ GVAR(magModeData) = [];
         if (_allSameCharge) then {
             private _minRange = floor (_xInitSpeed^2*SINALPHAMIN/GRAVITY/100)*100;
             private _maxRange = floor (_xInitSpeed^2/GRAVITY/100)*100;
-            private _name = format ["%1 Range %2-%3m", _xDisplayNameShort, _minRange, _maxRange];
+            private _name = ([_xDisplayNameShort, format ["Range %1-%2m", _minRange, _maxRange]] select {_x != ""}) joinString " ";
             private _tooltip = format ["%1\n%2\n%3 m/s", _vehicleName, _xDisplayName, _xInitSpeed toFixed 1];
             GVAR(magModeData) pushBackUnique [_xInitSpeed, _minElev, _maxElev, _minRange, _maxRange, _xAirFriction, _name, _tooltip];
         } else {
@@ -122,7 +122,7 @@ GVAR(magModeData) = [];
                 private _finalVel = _xInitSpeed * _xModeCharge;
                 private _minRange = floor (_finalVel^2*SINALPHAMIN/GRAVITY/100)*100;
                 private _maxRange = floor (_finalVel^2/GRAVITY/100)*100;
-                private _name = format ["[Charge %1] %2 Range %3-%4m", _forEachIndex, _xDisplayNameShort, _minRange, _maxRange]; // forEachIndex is from firemodes
+                private _name = ([format ["[Charge %1]", _forEachIndex], _xDisplayNameShort, format ["Range %1-%2m", _minRange, _maxRange]] select {_x != ""}) joinString " "; // forEachIndex is from firemodes
                 private _tooltip = format ["%1\n%2\n%3 m/s", _vehicleName, _xDisplayName, _finalVel toFixed 1];
                 GVAR(magModeData) pushBackUnique [_finalVel, _minElev, _maxElev, _minRange, _maxRange, _xAirFriction, _name, _tooltip];
             } forEach _fireModes;

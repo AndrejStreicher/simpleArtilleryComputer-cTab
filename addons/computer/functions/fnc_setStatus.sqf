@@ -10,7 +10,8 @@
 
 params ["_message", ["_type", STATUS_INFO]];
 
-private _ctrl = (findDisplay IDC_ARTILLERYCOMPUTER) displayCtrl IDC_STATUS;
+// findDisplay does not see the dialog yet during onLoad, so use the display stored by FUNC(onDialogLoad)
+private _ctrl = (uiNamespace getVariable [QGVAR(display), displayNull]) displayCtrl IDC_STATUS;
 if (isNull _ctrl) exitWith {systemChat _message};
 
 private _color = [

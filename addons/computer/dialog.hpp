@@ -8,7 +8,7 @@
 #define POS(X,Y,W,H) x = GX(X); y = GY(Y); w = GW(W); h = GH(H)
 
 // Palette
-#define COLOR_SCREEN {0.05, 0.07, 0.05, 0.96}
+#define COLOR_SCREEN {0.05, 0.07, 0.05, 1}
 #define COLOR_PANEL {0.10, 0.13, 0.10, 1}
 #define COLOR_INPUT {0.02, 0.03, 0.02, 1}
 #define COLOR_ACCENT {0.90, 0.68, 0.15, 1}
@@ -36,6 +36,7 @@ class GVAR(RscPanel): RscText {
 };
 
 class GVAR(RscLabel): RscText {
+    shadow = 0;
     font = "PuristaMedium";
     sizeEx = GH(0.9);
     colorText[] = COLOR_TEXT_DIM;
@@ -57,6 +58,7 @@ class GVAR(RscValue): GVAR(RscLabel) {
 };
 
 class GVAR(RscEdit): RscEdit {
+    shadow = 0;
     style = ST_CENTER;
     font = "EtelkaMonospacePro";
     sizeEx = GH(1.15);
@@ -69,7 +71,9 @@ class GVAR(RscEdit): RscEdit {
 };
 
 class GVAR(RscButton): RscButton {
-    font = "PuristaBold";
+    // No shadow: the default dark shadow smears dark text on the amber background
+    shadow = 0;
+    font = "PuristaSemibold";
     sizeEx = GH(1);
     colorText[] = COLOR_TEXT_DARK;
     colorDisabled[] = COLOR_TEXT_DIM;
@@ -85,7 +89,8 @@ class GVAR(RscButton): RscButton {
 };
 
 class GVAR(RscToolbox): RscToolbox {
-    font = "PuristaBold";
+    shadow = 0;
+    font = "PuristaSemibold";
     sizeEx = GH(1);
     colorText[] = COLOR_TEXT;
     colorTextSelect[] = COLOR_TEXT_DARK;
@@ -191,6 +196,7 @@ class GVAR(artilleryComputer) {
         class GVAR(charge): RscListBox {
             idc = IDC_CHARGE_LIST;
             POS(3.8,5.5,13,15.5);
+            shadow = 0;
             font = "PuristaMedium";
             sizeEx = GH(0.85);
             rowHeight = GH(1.2);
@@ -215,8 +221,8 @@ class GVAR(artilleryComputer) {
         };
         class GVAR(connectToGps): GVAR(RscButton) {
             idc = IDC_BUTTON_CONNECT;
-            POS(17.8,6.55,8.7,0.95);
-            sizeEx = GH(0.8);
+            POS(17.8,6.6,8.7,1.0);
+            sizeEx = GH(0.85);
             text = CSTRING(artilleryComputer_useGps);
             tooltip = CSTRING(artilleryComputer_buttonConnect_tooltip);
             onButtonClick = QUOTE(playSound 'click'; call FUNC(gpsPosition));

@@ -5,6 +5,7 @@
  */
 
 params ["_display"];
+uiNamespace setVariable [QGVAR(display), _display];
 private _ctrlChargeList = _display displayCtrl IDC_CHARGE_LIST;
 
 private _data = missionNamespace getVariable [QGVAR(computerData), ["", "", "", "", "", "", "", 0, "", 1, 4]];
