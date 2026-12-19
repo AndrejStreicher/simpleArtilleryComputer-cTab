@@ -4,4 +4,6 @@ PREP(createDialog);
 PREP(gpsPosition);
 PREP(onDialogLoad);
 PREP(onDialogUnload);
+PREP(parseGrid);
 PREP(scanWeapons);
+PREP(setStatus);

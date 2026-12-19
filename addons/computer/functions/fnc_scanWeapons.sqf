@@ -2,11 +2,20 @@
 /*
  * Author: PabstMirror, Krzyciu, zharf
  * Find charges of nearby artillery vehicles.
+ * Fills GVAR(magModeData) with entries:
+ * [muzzle velocity, min elev, max elev, min range, max range, ACE air friction, name, tooltip]
+ *
+ * Arguments:
+ * 0: Vehicles <ARRAY>
+ *
+ * Return Value:
+ * Display names of the artillery vehicles found <ARRAY>
  */
 
 params ["_vehicles"];
 
 private _vehiclesAdded = [];
+private _gunNames = [];
 GVAR(magModeData) = [];
 {
     private _vehicleCfg = configOf _x;
@@ -77,14 +86,18 @@ GVAR(magModeData) = [];
     _mags = _mags apply {
         private _initSpeed = getNumber (_magCfg >> _x >> "initSpeed");
         _magParamsArray pushBackUnique _initSpeed;
-        private _airFriction = 0;
+        // Only used when ACE advanced artillery corrections are enabled (same lookup as ace_artillerytables_fnc_firedEH)
+        private _airFriction = ACE_DEFAULT_AIR_FRICTION;
+        if (isNumber (_magCfg >> _x >> "ace_artillerytables_airFriction")) then {
+            _airFriction = getNumber (_magCfg >> _x >> "ace_artillerytables_airFriction");
+        };
         _magParamsArray pushBackUnique _airFriction;
         [getText (_magCfg >> _x >> "displayNameShort"), getText (_magCfg >> _x >> "displayName"), _initSpeed, _airFriction]
     };
     _mags = _mags arrayIntersect _mags;
     TRACE_2("",_magParamsArray,_mags);
     if ((count _magParamsArray) == 2) then { // test if all magazines share the parameters
-        _mags = [["", "All Magazines", (_mags select 0) select 2, (_mags select 0) select 3]]; // simplify
+        _mags = [["", LLSTRING(allMagazines), (_mags select 0) select 2, (_mags select 0) select 3]]; // simplify
     };
 
     // Get Firemodes:
@@ -96,25 +109,27 @@ GVAR(magModeData) = [];
     TRACE_2("",_allSameCharge,_fireModes);
 
     {
-        _x params ["_xDisplayNameShort", "_xDisplayName", "_xInitSpeed"];
+        _x params ["_xDisplayNameShort", "_xDisplayName", "_xInitSpeed", "_xAirFriction"];
         if (_allSameCharge) then {
-            private _minRange = floor (_xInitSpeed^2*SINALPHAMIN/100)*100;
+            private _minRange = floor (_xInitSpeed^2*SINALPHAMIN/GRAVITY/100)*100;
             private _maxRange = floor (_xInitSpeed^2/GRAVITY/100)*100;
-            private _name = format ["%1 Range %2-%3m", _xDisplayNameShort, _minRange, _maxRange];
+            private _name = ([_xDisplayNameShort, format ["Range %1-%2m", _minRange, _maxRange]] select {_x != ""}) joinString " ";
             private _tooltip = format ["%1\n%2\n%3 m/s", _vehicleName, _xDisplayName, _xInitSpeed toFixed 1];
-            GVAR(magModeData) pushBackUnique [_xInitSpeed, _minElev, _maxElev, _minRange, _maxRange, _name, _tooltip];
+            GVAR(magModeData) pushBackUnique [_xInitSpeed, _minElev, _maxElev, _minRange, _maxRange, _xAirFriction, _name, _tooltip];
         } else {
             {
                 _x params ["_xModeCharge"];
                 private _finalVel = _xInitSpeed * _xModeCharge;
                 private _minRange = floor (_finalVel^2*SINALPHAMIN/GRAVITY/100)*100;
                 private _maxRange = floor (_finalVel^2/GRAVITY/100)*100;
-                private _name = format ["[Charge %1] %2 Range %3-%4m", _forEachIndex, _xDisplayNameShort, _minRange, _maxRange]; // forEachIndex is from firemodes
+                private _name = ([format ["[Charge %1]", _forEachIndex], _xDisplayNameShort, format ["Range %1-%2m", _minRange, _maxRange]] select {_x != ""}) joinString " "; // forEachIndex is from firemodes
                 private _tooltip = format ["%1\n%2\n%3 m/s", _vehicleName, _xDisplayName, _finalVel toFixed 1];
-                GVAR(magModeData) pushBackUnique [_finalVel, _minElev, _maxElev, _minRange, _maxRange, _name, _tooltip];
+                GVAR(magModeData) pushBackUnique [_finalVel, _minElev, _maxElev, _minRange, _maxRange, _xAirFriction, _name, _tooltip];
             } forEach _fireModes;
         };
     } forEach _mags;
     _vehiclesAdded pushBack _x;
-
+    _gunNames pushBackUnique _vehicleName;
 } forEach _vehicles;
+
+_gunNames

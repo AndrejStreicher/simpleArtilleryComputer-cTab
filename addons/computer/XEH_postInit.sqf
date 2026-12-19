@@ -4,6 +4,8 @@
 if !(hasInterface) exitWith {};
 
 [LLSTRING(computer), QGVAR(openComputer), LLSTRING(Action_OpenComputer), {
-  if !(0 call FUNC(canUseComputer)) exitWith {};
-  0 call FUNC(createDialog)
+    if (dialog || {!isNull (findDisplay IDC_ARTILLERYCOMPUTER)}) exitWith {};
+    if !(call FUNC(canUseComputer)) exitWith {};
+    call FUNC(createDialog);
+    true
 }, {}, [DIK_P, [false, false, false]]] call CBA_fnc_addKeybind;

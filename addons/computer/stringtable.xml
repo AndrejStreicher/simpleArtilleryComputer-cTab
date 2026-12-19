@@ -1,105 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="simpleArtilleryComputer">
-  <Package name="artilleryComputer">
-    <Key ID="STR_krzycac_computer_computer">
-      <English>Simple Artillery Computer</English>
-      <Polish>Uproszczony Komputer Artyleryjski</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_Action_OpenComputer">
-      <English>Open Artillery Computer</English>
-      <Polish>Otwórz Komputer Artyleryjski</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_mainName">
-      <English>Artillery Computer</English>
-      <Polish>Komputer Artyleryjski</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_ownGrid">
-      <English>Own Position</English>
-      <Polish>Pozycja Własna</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_ownGrid_tooltip">
-      <English>Own grid - at least 6 numbes e.g. xxx-yyy</English>
-      <Polish>Koordynaty pozycji własnej - przynajmniej 6 cyfrowe. Np. xxx-yyy.</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_ownGridX_tooltip">
-      <English>Own X coordinates</English>
-      <Polish>Koordynat X własny</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_ownGridY_tooltip">
-      <English>Own Y coordinates</English>
-      <Polish>Koordynat Y własny</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetGrid">
-      <English>Target Position</English>
-      <Polish>Pozycja Celu</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetGrid_tooltip">
-      <English>Target grid - at least 6 numbes e.g. xxx-yyy</English>
-      <Polish>Koordynaty pozycji celu - przynajmniej 6 cyfrowe. Np. xxx-yyy.</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetGridX_tooltip">
-      <English>Target X coordinates</English>
-      <Polish>Koordynat X celu</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetGridY_tooltip">
-      <English>Target Y coordinates</English>
-      <Polish>Koordynat Y celu</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetDir_tooltip">
-      <English>Calculated direction to target (in mils)</English>
-      <Polish>Wyliczony kierunek do celu (w milsach)</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetDist_tooltip">
-      <English>Calculated distance to target (in meters)</English>
-      <Polish>Wyliczony dystans do celu (w metrach)</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetElev_tooltip">
-      <English>Calculated gun elevation (in mils)</English>
-      <Polish>Wyliczona elewacja działa (w milsach)</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_targetTOF_tooltip">
-      <English>Time of Flight (in seconds)</English>
-      <Polish>Czas lotu pocisku (w sekundach)</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_buttonApply">
-      <English>Calculate</English>
-      <Polish>Wylicz</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_buttonApply_tooltip">
-      <English>Calculates distance, direction to target and gun elevation.</English>
-      <Polish>Oblicza dystans oraz kierunek do celu, a także elewację.</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_closeButtonTooltip">
-      <English>Closes computer and saves input data</English>
-      <Polish>Zamyka komputer i zapisuje wpisane dane</Polish>
-    </Key>
-     <Key ID="STR_krzycac_computer_artilleryComputer_buttonConnect_tooltip">
-      <English>Allows to import own position data from GPS/ACE MicroDagr</English>
-      <Polish>Pozwala pobrać własną pozycję z GPS/ACE MicroDagr</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_artilleryComputer_descriptionShort">
-      <English>Allows to use artillery computer</English>
-      <Polish>Pozwala na użycie komputera artyleryjskiego</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_wrongOwnGrid">
-      <English>Wrong own grid coordinates</English>
-      <Polish>Błędne koordynaty własne</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_wrongTargetGrid">
-      <English>Wrong target grid coordinates</English>
-      <Polish>Błędne koordynaty celu</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_wrongElevation">
-      <English>Calculated elevation is out of range for selected charge</English>
-      <Polish>Wyliczona elewacja nie mieści się w zasięgu dla wybranego charga</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_wrongDistance">
-      <English>Calculated distance is out of range for selected gun</English>
-      <Polish>Wyliczona odległość nie mieści się w zasięgu wybranego działa</Polish>
-    </Key>
-    <Key ID="STR_krzycac_computer_noGPS">
-      <English>No device with acces to GPS in equipment</English>
-      <Polish>Brak urządzenia z dostępem do GPS w ekwipunku</Polish>
-    </Key>
-  </Package>
+    <Package name="artilleryComputer">
+        <Key ID="STR_krzycac_computer_Action_OpenComputer">
+            <English>Open Artillery Computer</English>
+            <Polish>Otwórz Komputer Artyleryjski</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_allMagazines">
+            <English>All Magazines</English>
+            <Polish>Wszystkie magazynki</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_buttonApply">
+            <English>Calculate</English>
+            <Polish>Wylicz</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_buttonApply_tooltip">
+            <English>Calculates distance and direction to target, and gun elevation.</English>
+            <Polish>Oblicza dystans oraz kierunek do celu, a także elewację.</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_buttonConnect_tooltip">
+            <English>Imports own position from GPS, ACE MicroDAGR or cTab device</English>
+            <Polish>Pozwala pobrać własną pozycję z GPS, ACE MicroDAGR lub urządzenia cTab</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_charge">
+            <English>Charge</English>
+            <Polish>Ładunek</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_closeButtonTooltip">
+            <English>Closes computer and saves input data</English>
+            <Polish>Zamyka komputer i zapisuje wpisane dane</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_descriptionShort">
+            <English>Allows use of the artillery computer</English>
+            <Polish>Pozwala na użycie komputera artyleryjskiego</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_gridHint">
+            <English>3-5 digits per axis</English>
+            <Polish>3-5 cyfr na oś</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_gunName_tooltip">
+            <English>Artillery detected within 25 m</English>
+            <Polish>Artyleria wykryta w promieniu 25 m</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_high">
+            <English>HIGH</English>
+            <Polish>WYSOKI</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_keypad">
+            <English>Target Keypad</English>
+            <Polish>Keypad celu</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_keypad_tooltip">
+            <English>Point inside the target grid square (5 = centre)</English>
+            <Polish>Punkt wewnątrz kwadratu celu (5 = środek)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_low">
+            <English>LOW</English>
+            <Polish>NISKI</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_mainName">
+            <English>Artillery Computer</English>
+            <Polish>Komputer Artyleryjski</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_ownGrid">
+            <English>Own Position</English>
+            <Polish>Pozycja Własna</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_ownGridX_tooltip">
+            <English>Own X coordinates</English>
+            <Polish>Koordynat X własny</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_ownGridY_tooltip">
+            <English>Own Y coordinates</English>
+            <Polish>Koordynat Y własny</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_ownGrid_tooltip">
+            <English>Own grid - at least 6 digits, e.g. xxx-yyy</English>
+            <Polish>Koordynaty pozycji własnej - przynajmniej 6-cyfrowe, np. xxx-yyy.</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_solution">
+            <English>Firing Solution</English>
+            <Polish>Dane do strzelania</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetDir_tooltip">
+            <English>Calculated direction to target (in mils)</English>
+            <Polish>Wyliczony kierunek do celu (w milsach)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetDist_tooltip">
+            <English>Calculated distance to target (in meters)</English>
+            <Polish>Wyliczony dystans do celu (w metrach)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetElev_tooltip">
+            <English>Calculated gun elevation (in mils)</English>
+            <Polish>Wyliczona elewacja działa (w milsach)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetGrid">
+            <English>Target Position</English>
+            <Polish>Pozycja Celu</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetGridX_tooltip">
+            <English>Target X coordinates</English>
+            <Polish>Koordynat X celu</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetGridY_tooltip">
+            <English>Target Y coordinates</English>
+            <Polish>Koordynat Y celu</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetGrid_tooltip">
+            <English>Target grid - at least 6 digits, e.g. xxx-yyy</English>
+            <Polish>Koordynaty pozycji celu - przynajmniej 6-cyfrowe, np. xxx-yyy.</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_targetTOF_tooltip">
+            <English>Time of Flight (in seconds)</English>
+            <Polish>Czas lotu pocisku (w sekundach)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_trajectory">
+            <English>Trajectory</English>
+            <Polish>Tor lotu</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_artilleryComputer_useGps">
+            <English>GET GPS POSITION</English>
+            <Polish>POBIERZ POZYCJĘ GPS</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_computer">
+            <English>Simple Artillery Computer</English>
+            <Polish>Uproszczony Komputer Artyleryjski</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_gpsUpdated">
+            <English>Own position set from GPS</English>
+            <Polish>Pozycja własna pobrana z GPS</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_noArtillery">
+            <English>No artillery within 25 m</English>
+            <Polish>Brak artylerii w promieniu 25 m</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_noChargeSelected">
+            <English>Select a charge</English>
+            <Polish>Wybierz ładunek</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_noGPS">
+            <English>No device with access to GPS in equipment</English>
+            <Polish>Brak urządzenia z dostępem do GPS w ekwipunku</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_ready">
+            <English>Ready</English>
+            <Polish>Gotowy</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_solutionReady">
+            <English>Solution ready</English>
+            <Polish>Dane wyliczone</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_solutionReadyDrag">
+            <English>Solution ready (ACE air resistance)</English>
+            <Polish>Dane wyliczone (opór powietrza ACE)</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_unreachable">
+            <English>Target out of reach for selected charge</English>
+            <Polish>Cel poza zasięgiem wybranego ładunku</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_wrongDistance">
+            <English>Calculated distance is out of range for selected gun</English>
+            <Polish>Wyliczona odległość nie mieści się w zasięgu wybranego działa</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_wrongElevation">
+            <English>Calculated elevation is out of range for selected charge</English>
+            <Polish>Wyliczona elewacja nie mieści się w zasięgu dla wybranego charga</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_wrongOwnGrid">
+            <English>Invalid own grid: use 3-5 digits per axis, same length for X and Y</English>
+            <Polish>Błędne koordynaty własne: 3-5 cyfr na oś, tyle samo dla X i Y</Polish>
+        </Key>
+        <Key ID="STR_krzycac_computer_wrongTargetGrid">
+            <English>Invalid target grid: use 3-5 digits per axis, same length for X and Y</English>
+            <Polish>Błędne koordynaty celu: 3-5 cyfr na oś, tyle samo dla X i Y</Polish>
+        </Key>
+    </Package>
 </Project>
