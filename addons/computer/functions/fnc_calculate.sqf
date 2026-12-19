@@ -1,82 +1,89 @@
 #include "script_component.hpp"
+/*
+ * Author: Krzyciu
+ * Calculates the firing solution and shows it in the dialog.
+ * Uses a vacuum trajectory, or ACE's drag simulation when
+ * ace_artillerytables_advancedCorrections is enabled.
+ */
 
 private _display = findDisplay IDC_ARTILLERYCOMPUTER;
-private _xOwn = ctrlText (_display displayCtrl IDC_OWNGRID_X); 
-private _yOwn = ctrlText (_display displayCtrl IDC_OWNGRID_Y);
-private _xTarget = ctrlText (_display displayCtrl IDC_TARGETGRID_X); 
-private _yTarget = ctrlText (_display displayCtrl IDC_TARGETGRID_Y);
-private _dir = ctrlText (_display displayCtrl IDC_TARGETDIR);
-private _dis = ctrlText (_display displayCtrl IDC_TARGETDIST);
-private _elev = ctrlText (_display displayCtrl IDC_TARGETELEV);
 private _ctrlChargeList = _display displayCtrl IDC_CHARGE_LIST;
 private _ctrlAngle = _display displayCtrl IDC_ANGLE;
 private _ctrlGrid = _display displayCtrl IDC_GRID;
-GVAR(lastCharge) = lbCurSel _ctrlChargeList;
-(GVAR(magModeData) select GVAR(lastCharge)) params [["_finalVel", 0], ["_minElev", 10], ["_maxElev", 90], ["_minRange", 10], ["_maxRange", 10000]];
-private _gridPosOwn = _xOwn + _yOwn;
-private _realPosOwn = [_gridPosOwn] call ace_common_fnc_getMapPosFromGrid;
 
-if (typeName _realPosOwn isNotEqualTo "ARRAY") exitWith {
-  systemChat LLSTRING(wrongOwnGrid);
-};
-private _zOwn = getTerrainHeightASL _realPosOwn;
-
-private _keypad = lbCurSel _ctrlGrid;
-_keypad = _ctrlGrid lbValue _keypad;
-
-switch (_keypad) do {
-  case 1: {_xTarget = _xTarget + "165";_yTarget = _yTarget + "165";};
-  case 2: {_xTarget = _xTarget + "500";_yTarget = _yTarget + "165";};
-  case 3: {_xTarget = _xTarget + "825";_yTarget = _yTarget + "165";};
-  case 4: {_xTarget = _xTarget + "165";_yTarget = _yTarget + "500";};
-  case 5: {_xTarget = _xTarget + "500";_yTarget = _yTarget + "500";};
-  case 6: {_xTarget = _xTarget + "825";_yTarget = _yTarget + "500";};
-  case 7: {_xTarget = _xTarget + "165";_yTarget = _yTarget + "825";};
-  case 8: {_xTarget = _xTarget + "500";_yTarget = _yTarget + "825";};
-  case 9: {_xTarget = _xTarget + "825";_yTarget = _yTarget + "825";};
-  default {_xTarget = _xTarget + "500";_yTarget = _yTarget + "500";};
+private _fnc_fail = {
+    {(_display displayCtrl _x) ctrlSetText "-"} forEach [IDC_TARGETDIR, IDC_TARGETDIST, IDC_TARGETELEV, IDC_TARGETTOF];
+    [_this, STATUS_ERROR] call FUNC(setStatus);
 };
 
-private _gridPosTarget = _xTarget + _yTarget;
-private _realPosTarget = [_gridPosTarget] call ace_common_fnc_getMapPosFromGrid;
+if (GVAR(magModeData) isEqualTo []) exitWith {LLSTRING(noArtillery) call _fnc_fail};
+private _chargeIndex = lbCurSel _ctrlChargeList;
+if (_chargeIndex < 0 || {_chargeIndex >= count GVAR(magModeData)}) exitWith {LLSTRING(noChargeSelected) call _fnc_fail};
 
-if (typeName _realPosTarget isNotEqualTo "ARRAY") exitWith {
-  systemChat LLSTRING(wrongTargetGrid);
+(GVAR(magModeData) select _chargeIndex) params ["_muzzleVelocity", "_minElev", "_maxElev", "_minRange", "_maxRange", ["_airFriction", 0]];
+
+private _posOwn = [
+    ctrlText (_display displayCtrl IDC_OWNGRID_X),
+    ctrlText (_display displayCtrl IDC_OWNGRID_Y)
+] call FUNC(parseGrid);
+if (_posOwn isEqualTo []) exitWith {LLSTRING(wrongOwnGrid) call _fnc_fail};
+
+private _posTarget = [
+    ctrlText (_display displayCtrl IDC_TARGETGRID_X),
+    ctrlText (_display displayCtrl IDC_TARGETGRID_Y),
+    _ctrlGrid lbValue (lbCurSel _ctrlGrid)
+] call FUNC(parseGrid);
+if (_posTarget isEqualTo []) exitWith {LLSTRING(wrongTargetGrid) call _fnc_fail};
+
+private _distance = _posOwn distance2D _posTarget;
+if (_distance < 1 || {_distance > _maxRange} || {_distance < _minRange}) exitWith {LLSTRING(wrongDistance) call _fnc_fail};
+
+private _zOwn = getTerrainHeightASL _posOwn;
+private _heightDiff = (getTerrainHeightASL _posTarget) - _zOwn;
+private _azimuth = (round ((_posOwn getDir _posTarget) * DEGTOMILS)) % MILS_FULL_CIRCLE;
+private _highAngle = (_ctrlAngle lbValue (lbCurSel _ctrlAngle)) > 0;
+
+private _useAceDrag = (missionNamespace getVariable ["ace_artillerytables_advancedCorrections", false])
+    && {_airFriction < 0}
+    && {!isNil "ace_artillerytables_fnc_calculateElevation"}
+    && {!isNil "ace_weather_fnc_calculateAirDensity"};
+
+private _reachable = true;
+private _elevDeg = 0;
+private _tof = 0;
+
+if (_useAceDrag) then {
+    // Same atmosphere model as ace_artillerytables_fnc_firedEH; wind is not known to the computer
+    private _temperature = _zOwn call ace_weather_fnc_calculateTemperatureAtHeight;
+    private _pressure = _zOwn call ace_weather_fnc_calculateBarometricPressure;
+    private _humidity = missionNamespace getVariable ["ace_weather_currentHumidity", 0];
+    private _airDensity = [_temperature, _pressure, _humidity] call ace_weather_fnc_calculateAirDensity;
+
+    ([_distance, _heightDiff, _muzzleVelocity, _highAngle, _airFriction, _temperature, _airDensity, 0, 0] call ace_artillerytables_fnc_calculateElevation) params ["_elevMils", "", "_tofSim"];
+    if (_elevMils < 0) then {
+        _reachable = false;
+    } else {
+        _elevDeg = _elevMils / DEGTOMILS;
+        _tof = _tofSim;
+    };
+} else {
+    // Vacuum trajectory: tan(theta) = (v^2 +/- sqrt(v^4 - g(g*d^2 + 2*h*v^2))) / (g*d)
+    private _discriminant = _muzzleVelocity^4 - GRAVITY * (GRAVITY * _distance^2 + 2 * _heightDiff * _muzzleVelocity^2);
+    if (_discriminant < 0) then {
+        _reachable = false;
+    } else {
+        private _sign = [-1, 1] select _highAngle;
+        _elevDeg = atan ((_muzzleVelocity^2 + _sign * sqrt _discriminant) / (GRAVITY * _distance));
+        _tof = _distance / (_muzzleVelocity * cos _elevDeg);
+    };
 };
 
-private _azimuth = round ((_realPosOwn getDir _realPosTarget)*17.777778);
-private _distance = round (_realPosOwn distance2d _realPosTarget);
-
-if (_distance > _maxRange || _distance < _minRange) exitWith {
-  systemChat LLSTRING(wrongDistance);
-  (_display displayCtrl IDC_TARGETDIR) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETDIST) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETELEV) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETTOF) ctrlSetText "0";
-};
-
-private _zOwn = getTerrainHeightASL _realPosOwn;
-private _zTarget = getTerrainHeightASL _realPosTarget;
-private _zdiff = _zTarget - _zOwn;
+if (!_reachable) exitWith {LLSTRING(unreachable) call _fnc_fail};
+if (_elevDeg > _maxElev || {_elevDeg < _minElev}) exitWith {LLSTRING(wrongElevation) call _fnc_fail};
 
 (_display displayCtrl IDC_TARGETDIR) ctrlSetText str _azimuth;
-(_display displayCtrl IDC_TARGETDIST) ctrlSetText str _distance;
+(_display displayCtrl IDC_TARGETDIST) ctrlSetText str round _distance;
+(_display displayCtrl IDC_TARGETELEV) ctrlSetText str round (_elevDeg * DEGTOMILS);
+(_display displayCtrl IDC_TARGETTOF) ctrlSetText str round _tof;
 
-private _angle = lbCurSel _ctrlAngle;
-_angle = _ctrlAngle lbValue _angle;
-private _elev = (atan((_finalVel^2+_angle*sqrt(_finalVel^4-GRAVITY*(GRAVITY*(_distance^2)+2*_zDiff*_finalVel^2)))/(GRAVITY*_distance)));
-
-if (_elev > _maxElev || _elev < _minElev) exitWith {
-  systemChat LLSTRING(wrongElevation);
-  (_display displayCtrl IDC_TARGETDIR) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETDIST) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETELEV) ctrlSetText "0";
-  (_display displayCtrl IDC_TARGETTOF) ctrlSetText "0";
-};
-private _tof = round ((2*_finalVel*sin(_elev))/GRAVITY);
-
-_elev = _elev * DEGTOMILS;
-_elev = round _elev;
-
-(_display displayCtrl IDC_TARGETELEV) ctrlSetText str _elev;
-(_display displayCtrl IDC_TARGETTOF) ctrlSetText str _tof;
+[[LLSTRING(solutionReady), LLSTRING(solutionReadyDrag)] select _useAceDrag, STATUS_OK] call FUNC(setStatus);

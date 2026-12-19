@@ -17,27 +17,29 @@
 </p>
 
 # Simple Artillery Computer
-Default Arma 3 artillery computer is not suitable for milsim-coop gameplay as it's point&click nature seems to be way too unrealistic.</br>
-However playing with disabled artillery computer makes artillery support way slower, especially when manned by unexperienced player.</br>
+The default Arma 3 artillery computer is not suitable for milsim-coop gameplay as its point-and-click nature seems to be way too unrealistic.</br>
+However, playing with the artillery computer disabled makes artillery support way slower, especially when manned by an inexperienced player.</br>
 Here is where <b>Simple Artillery Computer</b> comes into play.
 <p align="center">
     <img src="https://i.imgur.com/0PlSFlW.png" width="1920">
 </p>
 
 ## Usage
-- To open computer, player must have <b>Artillery Computer</b> item in equipment.
-- Press "P" or use ACE Self-Interaction to open dialog - button changable in addon's control options under [Simple Artillery Computer].
-- Select range to target - drop-down list on left, range is based on selected charge.
-- Enter own position - Grid reference, at least xxx-yyy grid is required - center position of grid will be taken. Up to 10 digits grid reference is supported (1m precision)
-- (Optional) If player has GPS or ACE Microdagr in equipment, it's possible to get own position through "GPS" button click.
-- Enter target position - same as enter own position.
-- (Optional) It's possible to select targeted keypad - by default it is a center of the grid.
-- Click "Calculate" button - Computer will fill gun elevation, distance and direction to target along with time of flight. Elevation and direction is shown in [mils](https://en.wikipedia.org/wiki/Milliradian). If any of input parameters is not suitable, error on chat will show up.
+- To open the computer, the player must have the <b>Artillery Computer</b> item in their inventory. Charges are read from artillery within 25 m.
+- Press "P" or use ACE Self-Interaction to open the dialog. The key can be changed in the addon's control options under [Simple Artillery Computer].
+- Select the trajectory (LOW/HIGH) and the charge in the list on the left. Each charge shows its range.
+- Enter own position as a grid reference: 3-5 digits per axis, the same number of digits for X and Y. The centre of the grid square is used. 5 digits per axis gives 1 m precision.
+- (Optional) With a GPS, ACE MicroDAGR or cTab device (DK10, Android, MicroDAGR) in the GPS slot or inventory, click "Get GPS position" to fill in own position.
+- Enter the target position in the same format.
+- (Optional) Pick a keypad point inside the target grid square. The default (5) is the centre.
+- Click "Calculate". The computer shows direction, gun elevation, distance and time of flight. Direction and elevation are in [mils](https://en.wikipedia.org/wiki/Milliradian). Errors are shown in the status bar at the bottom of the screen.
 
-## Key-notes:
-- Terrain elevation is taken into account during calculation. No need to manually add correction.
-- All data - both input and output is saved on display closure.
-- It's advised to make sure that gunner selected proper charge on gun.
+## Key notes
+- Terrain elevation at both grids is taken into account. No need to add a correction manually.
+- The gun's height is taken from the terrain at the own-position grid, so guns on bridges, ships or structures get a small error.
+- When the ACE setting <i>Advanced Artillery Corrections</i> (`ace_artillerytables_advancedCorrections`) is enabled, the computer uses ACE's air resistance simulation, including air temperature and density. Wind is not included. Otherwise it uses a vacuum trajectory, which matches vanilla artillery.
+- All inputs and results are saved when the display is closed, and kept after respawn.
+- Make sure the gunner has selected the proper charge on the gun.
 
 ## Requirements
 Newest versions of:
