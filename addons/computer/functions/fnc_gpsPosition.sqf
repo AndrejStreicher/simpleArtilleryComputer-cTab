@@ -1,21 +1,20 @@
 #include "script_component.hpp"
 /*
  * Author: Krzyciu
- * Gets own position if GPS/MicroDagr present in equipment.
+ * Gets own position if GPS/MicroDagr/cTab device present in equipment.
+ * Checks both assigned slots (e.g. GPS slot) and uniform/vest/backpack.
 */
 
-if (
-  ("ItemGPS" in (assigneditems ace_player) ) || 
-  ([ace_player, "ItemGPS"] call ace_common_fnc_hasItem) || 
-  {[ace_player, "ACE_microDAGR"] call ace_common_fnc_hasItem} ||
-  {[ace_player, "ItemcTab"] call ace_common_fnc_hasItem} ||
-  {[ace_player, "ItemAndroid"] call ace_common_fnc_hasItem}
-) then {
-  private _pos = [getPos player] call ace_common_fnc_getMapGridFromPos;
+private _gpsDevices = ["ItemGPS", "ACE_microDAGR", "ItemcTab", "ItemAndroid", "ItemMicroDAGR"];
+// ace_common_fnc_uniqueItems only covers container cargo, so add assigned slot items too
+private _playerItems = (assignedItems ace_player) + (ace_player call ace_common_fnc_uniqueItems);
+
+if (_gpsDevices findAny _playerItems != -1) then {
+  private _pos = [getPos ace_player] call ace_common_fnc_getMapGridFromPos;
   private _easting = _pos #0;
   private _northing = _pos #1;
   private _display = findDisplay IDC_ARTILLERYCOMPUTER;
-  private _xOwn = _display displayCtrl IDC_OWNGRID_X; 
+  private _xOwn = _display displayCtrl IDC_OWNGRID_X;
   private _yOwn = _display displayCtrl IDC_OWNGRID_Y;
   _xOwn ctrlSetText _easting;
   _yOwn ctrlSetText _northing;
